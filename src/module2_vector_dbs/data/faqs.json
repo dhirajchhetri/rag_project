@@ -1,0 +1,10 @@
+[
+  {"id": "FAQ-001", "category": "returns", "question": "What is the return policy?", "answer": "You can return most items within 30 days of delivery for a full refund, as long as they are in original condition with all accessories."},
+  {"id": "FAQ-002", "category": "returns", "question": "How do I start a return?", "answer": "Go to Orders in your TechGear account, select the item and choose Return. We'll email you a prepaid shipping label."},
+  {"id": "FAQ-003", "category": "shipping", "question": "How long does shipping take?", "answer": "Standard shipping takes 3-5 business days. Express shipping delivers in 1-2 business days."},
+  {"id": "FAQ-004", "category": "shipping", "question": "Do you offer free shipping?", "answer": "Yes, orders over $50 ship free with standard shipping."},
+  {"id": "FAQ-005", "category": "warranty", "question": "Do products come with a warranty?", "answer": "All products include the manufacturer's warranty, typically one year. Extended TechGear Care plans are available at checkout."},
+  {"id": "FAQ-006", "category": "payments", "question": "What payment methods do you accept?", "answer": "We accept major credit cards, PayPal, Apple Pay and Google Pay."},
+  {"id": "FAQ-007", "category": "orders", "question": "Can I cancel my order?", "answer": "Orders can be cancelled within one hour of purchase from the Orders page, as long as they haven't shipped."},
+  {"id": "FAQ-008", "category": "general", "question": "Do you price match?", "answer": "We match prices from major authorized retailers within 14 days of purchase."}
+]
