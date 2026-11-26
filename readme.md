@@ -1,6 +1,7 @@
-# Referenc of the course (Board Infinity)
+# Reference of the course (Board Infinity)
 
 RAG Systems & Agentic Workflows with Pinecone and LangGraph
+https://www.coursera.org/learn/rag-systems-agentic-workflows-with-pinecone-and-langgraph
 
 # RAG and Agent Workflows
 
