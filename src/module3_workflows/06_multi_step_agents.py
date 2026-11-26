@@ -9,8 +9,6 @@ Demonstrates:
 
 Requirements: langgraph, langchain-openai, faiss-cpu, python-dotenv
 """
-# NOTE: header docstring and imports were not visible in the clips; reconstructed from usage
-
 import os
 import json
 
@@ -69,7 +67,7 @@ def load_retrievers():
 
     return (
         product_store.as_retriever(search_kwargs={"k": 3}),
-        review_store.as_retriever(search_kwargs={"k": 3}),  # NOTE: line not visible; assumed same k
+        review_store.as_retriever(search_kwargs={"k": 3}),
     )
 
 
@@ -212,7 +210,6 @@ def should_continue(state: MultiStepState) -> str:
 # ============================================================
 
 def build_multi_step_agent():
-    # NOTE: body not visible in the clips; reconstructed from the nodes above
     graph = StateGraph(MultiStepState)
     graph.add_node("plan", create_plan)
     graph.add_node("execute", execute_step)
@@ -253,7 +250,6 @@ if __name__ == "__main__":
         print(f"\n{'=' * 60}")
         print(f"Query: {query}")
         print("-" * 60)
-        # NOTE: rest of loop not visible; reconstructed from the terminal output
         result = agent.invoke({
             "query": query,
             "plan": [],

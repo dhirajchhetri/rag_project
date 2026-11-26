@@ -10,8 +10,6 @@ Demonstrates:
 
 Requirements: langfuse, langchain-openai, faiss-cpu, python-dotenv
 """
-# NOTE: lines 1-22 (docstring + first imports) were not visible in the clips; reconstructed
-
 import os
 import json
 
@@ -64,8 +62,6 @@ def setup_langfuse() -> bool:
 # ============================================================
 # STEP 2: Build Product Knowledge Base (shared with Module 3)
 # ============================================================
-# NOTE: body not visible in the clips; reconstructed (same format as module 3)
-
 def build_product_store() -> FAISS:
     data_dir = os.path.join(os.path.dirname(__file__), "data")
     with open(os.path.join(data_dir, "products.json")) as f:
@@ -85,7 +81,6 @@ def build_product_store() -> FAISS:
 
 
 def build_chain(store: FAISS):
-    # NOTE: not visible; reconstructed as the same LCEL RAG chain used in 02_langsmith_tracing.py
     retriever = store.as_retriever(search_kwargs={"k": 3})
     prompt = ChatPromptTemplate.from_template(
         "Answer the question based on the context below.\n\n"
@@ -104,7 +99,7 @@ def build_chain(store: FAISS):
 # ============================================================
 
 def demo_callback_handler(store: FAISS):
-    chain = build_chain(store)  # NOTE: start of function not visible
+    chain = build_chain(store)
     try:
         from langfuse.callback import CallbackHandler
 
@@ -164,7 +159,6 @@ except ImportError:
         docs = store.similarity_search(query, k=3)
         return [doc.page_content for doc in docs]
 
-    # NOTE: rest of fallback not visible; mirrors the traced versions
     def generate_response(query: str, context: str) -> str:
         llm = ChatOpenAI(model=MODEL, temperature=0)
         return llm.invoke(f"Context:\n{context}\n\nQuestion: {query}").content
@@ -180,7 +174,6 @@ except ImportError:
 def demo_user_feedback():
     print("  (Attach thumbs up/down scores to traces for quality tracking)")
     try:
-        # NOTE: lines 189-199 not visible; client creation reconstructed
         from langfuse import Langfuse
 
         langfuse = Langfuse(
@@ -218,8 +211,6 @@ def demo_user_feedback():
 # ============================================================
 # DEMO EXECUTION
 # ============================================================
-# NOTE: not visible; reconstructed from the terminal output
-
 if __name__ == "__main__":
     print("=" * 60)
     print("LANGFUSE ALTERNATIVE - TechGear Shop")

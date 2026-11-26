@@ -27,7 +27,6 @@ from langgraph.checkpoint.memory import MemorySaver
 
 load_dotenv()
 
-# NOTE: not visible in the clips; set to whatever your course .env / README uses
 MODEL = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
 EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
 
@@ -168,7 +167,6 @@ User Memory:
 {memory_context}
 
 User: {message}"""
-        # NOTE: lines below were not visible in the clips; reconstructed from the output
         response = self.llm.invoke(prompt).content
         self.extract_and_store_facts(message, response)
         return response

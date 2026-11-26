@@ -9,8 +9,6 @@ Demonstrates:
 
 Requirements: langchain, langchain-openai, langgraph, langsmith, faiss-cpu, python-dotenv
 """
-# NOTE: lines 1-34 (docstring + most imports) were not visible in the clips; reconstructed from usage
-
 import os
 import json
 
@@ -50,7 +48,6 @@ def setup_langsmith():
     api_key_set = bool(os.environ.get("LANGCHAIN_API_KEY"))
     project = os.environ.get("LANGCHAIN_PROJECT", "default")
 
-    # NOTE: rest of this function not visible; reconstructed from the terminal output
     print(f"  Tracing enabled : {tracing_enabled}")
     print(f"  API key set     : {api_key_set}")
     print(f"  Project         : {project}")
@@ -68,8 +65,6 @@ def setup_langsmith():
 # ============================================================
 # STEP 2: Load Product Knowledge Base
 # ============================================================
-# NOTE: not visible in the clips; reconstructed (same product format as module 3)
-
 def load_product_store() -> FAISS:
     """Load products.json into a FAISS store."""
     data_dir = os.path.join(os.path.dirname(__file__), "data")
@@ -180,8 +175,6 @@ except ImportError:
 # ============================================================
 # DEMO EXECUTION
 # ============================================================
-# NOTE: not visible in the clips; reconstructed from the terminal output
-
 if __name__ == "__main__":
     print("=" * 60)
     print("LANGSMITH SETUP & TRACING - TechGear Shop")

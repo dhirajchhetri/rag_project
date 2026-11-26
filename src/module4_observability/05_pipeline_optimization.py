@@ -14,8 +14,6 @@ Demonstrates:
 
 Requirements: langchain, langchain-openai, langchain-text-splitters, faiss-cpu, python-dotenv
 """
-# NOTE: lines 1-40 (imports, constants) were not visible in the clips; reconstructed
-
 import os
 import json
 import time
@@ -33,7 +31,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 load_dotenv()
 
 MODEL_FAST = "gpt-3.5-turbo"
-MODEL_QUALITY = "gpt-4o"  # NOTE: not visible; set to the course's quality model
+MODEL_QUALITY = "gpt-4o"
 EMBEDDING_MODEL = "text-embedding-3-small"
 
 
@@ -69,8 +67,6 @@ def setup_langsmith_tracing() -> bool:
 # ============================================================
 # STEP 1: Load Documents
 # ============================================================
-# NOTE: lines 70-97 not visible; reconstructed
-
 def load_documents() -> list[Document]:
     data_dir = os.path.join(os.path.dirname(__file__), "data")
     with open(os.path.join(data_dir, "products.json")) as f:
@@ -185,7 +181,6 @@ class SemanticCache:
         self.misses += 1
         return None
 
-    # NOTE: everything below in this class was not visible; reconstructed
     def set(self, query: str, response: str):
         self._cache[self._key(query)] = response
 
@@ -198,8 +193,6 @@ class SemanticCache:
 # ============================================================
 # STEP 6: Benchmark Helper
 # ============================================================
-# NOTE: not visible; reconstructed from the terminal output
-
 def benchmark(chain, queries: list[str], label: str, cache: SemanticCache = None) -> dict:
     print(f"\n  Running {label}...")
     latencies = []
@@ -223,8 +216,6 @@ def benchmark(chain, queries: list[str], label: str, cache: SemanticCache = None
 # ============================================================
 # DEMO EXECUTION
 # ============================================================
-# NOTE: only lines ~301-331 of main were visible; the rest is reconstructed from the terminal output
-
 if __name__ == "__main__":
     print("=" * 60)
     print("PIPELINE OPTIMIZATION CASE STUDY - TechGear Shop")

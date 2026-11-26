@@ -44,7 +44,6 @@ EMBEDDING_MODEL = "text-embedding-3-small"
 
 def load_product_documents() -> list[Document]:
     """Load TechGear Shop products as LangChain Documents."""
-    # NOTE: body inferred (not visible in the clips) - same format as earlier demos
     data_path = os.path.join(os.path.dirname(__file__), "data", "products.json")
     with open(data_path) as f:
         products = json.load(f)

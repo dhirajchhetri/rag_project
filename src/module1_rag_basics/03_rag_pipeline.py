@@ -6,9 +6,6 @@ Steps: load -> chunk -> vector store -> retriever -> RAG chain (LCEL)
 
 Requirements: langchain, langchain-openai, langchain-community, faiss-cpu, python-dotenv
 """
-# NOTE: the top of the file (docstring/imports) was not visible in the clips;
-# the imports below are the ones the code needs.
-
 import os
 import json
 

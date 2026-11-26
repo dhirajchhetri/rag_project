@@ -40,7 +40,6 @@ from openai import OpenAI
 
 load_dotenv()
 
-# NOTE: lines ~43-50 were not visible in the clips; `client` is used below.
 client = OpenAI()
 
 
@@ -274,8 +273,6 @@ if __name__ == "__main__":
 
     # --- Part 3: Custom LLM-as-judge ---
     print("\n--- Part 3: Custom LLM-as-Judge Evaluation ---")
-    # NOTE: the judge call (lines ~282-292) was not visible in the clips;
-    # this scores the first sample from the dataset above.
     scores = evaluate_response_quality(
         question=eval_dataset[0]["user_input"],
         answer=eval_dataset[0]["response"],

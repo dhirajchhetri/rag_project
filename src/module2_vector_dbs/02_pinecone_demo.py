@@ -173,7 +173,6 @@ if __name__ == "__main__":
         # NOTE: exit inferred - cut off in the clip
         raise SystemExit(1)
 
-    # NOTE: inferred (not visible in the clips) - load products from data/products.json
     data_path = os.path.join(os.path.dirname(
         __file__), "data", "products.json")
     with open(data_path) as f:

@@ -1,7 +1,5 @@
 """
 Course 2, Module 3 Demo: Introduction to LangGraph
-NOTE: docstring reconstructed - the top of the file was not shown in the clips.
-
 Demonstrates:
 - A simple linear StateGraph
 - Conditional routing between handler nodes

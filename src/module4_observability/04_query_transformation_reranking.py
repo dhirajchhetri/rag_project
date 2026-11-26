@@ -10,8 +10,6 @@ Demonstrates:
 
 Requirements: langchain-openai, faiss-cpu, python-dotenv
 """
-# NOTE: lines 1-56 (imports, constants, store loader) were not visible in the clips; reconstructed
-
 import os
 import json
 
@@ -73,7 +71,7 @@ def rewrite_query(query: str, context: str = "", llm: ChatOpenAI = None) -> str:
     )
     chain = prompt | llm
     result = chain.invoke({"query": query, "context": context or "None"})
-    return result.content.strip()  # NOTE: return line not visible
+    return result.content.strip()
 
 
 # ============================================================
@@ -128,8 +126,6 @@ def hyde_search(query: str, store: FAISS, llm: ChatOpenAI = None, k: int = 3) ->
 # ============================================================
 # STEP 5: LLM Reranking
 # ============================================================
-# NOTE: lines 134-168 not visible; reconstructed (only the final sort line was partly visible)
-
 def rerank_with_scores(query: str, docs: list[Document], llm: ChatOpenAI = None) -> list[tuple]:
     """Score each document's relevance to the query (0-10) with the LLM and sort."""
     if llm is None:
@@ -202,7 +198,6 @@ if __name__ == "__main__":
     print("  Ready")
 
     # --- Demo 1: Query Rewriting ---
-    # NOTE: test cases reconstructed from the terminal output
     print("\n" + "=" * 60)
     print("PART 1: Query Rewriting")
     print("=" * 60)
@@ -240,11 +235,10 @@ if __name__ == "__main__":
 
     # Deduplicate
     seen = set()
-    unique = [d for d in all_docs if not (d.page_content in seen or seen.add(d.page_content))]  # NOTE: not visible
+    unique = [d for d in all_docs if not (d.page_content in seen or seen.add(d.page_content))]
     print(f"\n  Retrieved {len(all_docs)} total docs -> {len(unique)} unique after dedup")
 
     # --- Demo 3: HyDE ---
-    # NOTE: start of this section not visible; reconstructed from the output
     print("\n" + "=" * 60)
     print("PART 3: HyDE - Hypothetical Document Embedding")
     print("=" * 60)

@@ -28,7 +28,6 @@ from langchain_core.documents import Document
 
 load_dotenv()
 
-# NOTE: lines ~30-33 were not visible in the clips; EMBEDDING_MODEL is used below.
 EMBEDDING_MODEL = "text-embedding-3-small"
 
 
